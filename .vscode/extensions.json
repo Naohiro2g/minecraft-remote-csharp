@@ -1,0 +1,7 @@
+{
+  "recommendations": [
+    "ms-dotnettools.csdevkit",
+    "ms-toolsai.jupyter",
+    "ms-dotnettools.dotnet-interactive-vscode"
+  ]
+}
