@@ -41,6 +41,16 @@ mise exec -- dotnet run --project examples/FirstBlock/FirstBlock.csproj --config
 
 APIの使い方と今回の範囲は[Client API](docs/client-api_ja.md)、検証の詳細は[Phase Iの検証記録](docs/phase-i-verification_ja.md)を参照してください。
 
+## Jupyter Notebookで1セルずつ試す
+
+一度ペアリングした接続を保ったまま、1セルずつブロックの設置・読み戻しやマイクラ課題の入口（1個 → 柱 → 消す）を試せます。
+
+1. リポジトリの根でライブラリをビルドし、接続先設定ファイルを用意します（`cp starter/Param.template.csx starter/Param.csx`）。
+2. `mise exec -- dotnet tool restore` と `mise exec -- dotnet interactive jupyter install` で `.NET (C#)` カーネルを登録します（Python 不要の「Polyglot Notebooks」拡張でも開けます）。
+3. [playground.ipynb](starter/notebooks/playground.ipynb) を開き、カーネルに **`.NET (C#)`** を選んで 1 セルずつ実行します。
+
+詳しい手順と注意点は[starterの手順](starter/README_ja.md)を参照してください。
+
 ## Unityとの関係
 
 Unityの箱庭、通信なしのローカル建築デモ、設計メモ・図・観察記録は、
@@ -89,6 +99,8 @@ GitHub Actionsによる自動検証でも、変更を送信したときに同じ
 | `src/MinecraftRemote.Client/` | TCPクライアント、認証、ブロック操作、公開する型 |
 | `tests/MinecraftRemote.Client.Tests/` | 共有fixtureとC#固有の振る舞いの検証 |
 | `examples/FirstBlock/` | 接続、ペアリング、1ブロックの設置・読み戻しの作例 |
+| `starter/` | Jupyter Notebook で 1 セルずつ試すための接続設定テンプレートとノートブック |
+| `.config/dotnet-tools.json` | Jupyter カーネル用のローカルツール定義（`dotnet-interactive`） |
 | `.github/workflows/ci.yml` | GitHub上でビルドとテストを自動実行する設定 |
 
 ライブラリは複数の.NET環境で使えるよう、.NET Standard 2.1（設定値は`netstandard2.1`）を対象にしています。
