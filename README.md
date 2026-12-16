@@ -41,11 +41,21 @@ mise exec -- dotnet run --project examples/FirstBlock/FirstBlock.csproj --config
 
 APIの使い方と今回の範囲は[Client API](docs/client-api_ja.md)、検証の詳細は[Phase Iの検証記録](docs/phase-i-verification_ja.md)を参照してください。
 
+### 1ファイルから試す（.NET 10 file-based apps）
+
+`.csproj` ファイルを作らずに、[first.cs](starter/first.cs) 1 ファイルだけで「1個置く → 5段の柱を建てる → 空気（`air`）で消す」を試せます。
+
+```sh
+mise exec -- dotnet run starter/first.cs
+```
+
+接続先の切り替え方（ローカル Paper / ローカルの.NET箱庭・Python箱庭 / 公式箱庭）や読み替え方は[starterの手順](starter/README_ja.md)を参照してください。
+
 ## Unityとの関係
 
-Unityの箱庭、通信なしのローカル建築デモ、設計メモ・図・観察記録は、
+.NET箱庭、Unity Webアプリ、通信なしのローカル建築デモ、設計メモ・図・観察記録は、
 [mc-remote-unity-sandbox](https://github.com/Naohiro2g/mc-remote-unity-sandbox)へ移行しました。
-移行先ではUnityの表示・操作からUnity Webへ育てていきます。
+移行先では.NET箱庭とUnity Webアプリを育てています。
 
 このrepoは一般用途のC# Client Libraryを担当します。Unityも、その利用先の一つです。
 Unityへライブラリを渡す配布形式は、今後このrepoで扱います。
@@ -89,6 +99,7 @@ GitHub Actionsによる自動検証でも、変更を送信したときに同じ
 | `src/MinecraftRemote.Client/` | TCPクライアント、認証、ブロック操作、公開する型 |
 | `tests/MinecraftRemote.Client.Tests/` | 共有fixtureとC#固有の振る舞いの検証 |
 | `examples/FirstBlock/` | 接続、ペアリング、1ブロックの設置・読み戻しの作例 |
+| `starter/first.cs` | `.csproj` なしで「1個 → 柱 → 消す」を試す `.NET 10` file-based apps の作例 |
 | `.github/workflows/ci.yml` | GitHub上でビルドとテストを自動実行する設定 |
 
 ライブラリは複数の.NET環境で使えるよう、.NET Standard 2.1（設定値は`netstandard2.1`）を対象にしています。
